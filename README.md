@@ -128,6 +128,7 @@ It is written to `installer\target\release\Runlet-Setup.exe`. `sign.ps1` signs `
 
 - Interface icons are a subset of [Lucide](https://lucide.dev) (lucide-static 0.468.0), under the [ISC license](assets/Lucide-LICENSE.txt).
 - The app icon was generated with ChatGPT.
+- Built with [Claude Code](https://claude.com/claude-code). Claude (Anthropic) co-wrote the app, the installer and this README with Rahul.
 
 ## License
 
