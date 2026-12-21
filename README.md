@@ -51,7 +51,7 @@ To check it, right-click `runlet.exe`, choose **Properties**, then **Digital Sig
 Get-AuthenticodeSignature .\runlet.exe | Format-List Status, SignerCertificate
 ```
 
-The signer's thumbprint should match the certificate published in this repository at [signing/mrahulgfx-codesign.cer](signing/mrahulgfx-codesign.cer).
+The signer's thumbprint should be `3BB8FF7AC98470D29F2A80A5C3E727C1A8300477`, the certificate published in this repository at [signing/mrahulgfx-codesign.cer](signing/mrahulgfx-codesign.cer). Each release also lists the SHA-256 hash of its zip.
 
 ## Build from source
 
