@@ -1,0 +1,16 @@
+[package]
+name = "runlet-setup"
+version = "0.1.0"
+edition = "2021"
+description = "Installer for Runlet, a fast native Win+R launcher for Windows 11"
+authors = ["Rahul (mrahulgfx)"]
+license = "MIT"
+repository = "https://github.com/mrahulgfx/runlet"
+
+[[bin]]
+name = "Runlet-Setup"
+path = "src/main.rs"
+
+[dependencies]
+windows = { version = "0.62", default-features = false, features = ["Win32_UI_Shell", "Win32_System_Com", "Win32_Storage_FileSystem"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_System_Registry", "Win32_System_Threading"] }

@@ -37,15 +37,17 @@ It is a single executable of about 450 KB, with no runtime, no installer framewo
 
 ## Install
 
-1. Download **`Runlet-0.1.0.zip`** from the [latest release](https://github.com/mrahulgfx/runlet/releases/latest) and extract it.
-2. Double-click **`Install.cmd`**.
+1. Download **`Runlet-Setup-0.1.0.exe`** from the [latest release](https://github.com/mrahulgfx/runlet/releases/latest).
+2. Run it and choose **OK**.
 
-That copies Runlet to `%LOCALAPPDATA%\Programs\Runlet`, adds a Start menu shortcut and a Startup shortcut so it starts when you sign in, and starts it in the background. No administrator rights are needed.
+Setup installs Runlet for your account in `%LOCALAPPDATA%\Programs\Runlet`, adds a Start menu shortcut and a Startup shortcut so it starts when you sign in, and starts it in the background. No administrator rights are needed.
 
-To remove it, run **`Uninstall.cmd`** from the same folder. It removes the installed copy and both shortcuts.
+To remove it, open **Settings** > **Apps** > **Installed apps**, find Runlet and choose **Uninstall**.
+
+Prefer no installer? Download `Runlet-0.1.0.zip` instead, extract it and double-click `Install.cmd`. `Uninstall.cmd` removes it.
 
 > [!NOTE]
-> The release is signed with a self-signed certificate, so Windows SmartScreen may warn on first run. Choose **More info**, then **Run anyway**. To confirm the file is genuine first, see [Verify the download](#verify-the-download).
+> The release files are signed with a self-signed certificate, so Windows SmartScreen may warn on first run. Choose **More info**, then **Run anyway**. To confirm the file is genuine first, see [Verify the download](#verify-the-download).
 
 ## Keyboard shortcuts
 
@@ -65,12 +67,12 @@ Choose **Quit Runlet** in the palette, or press <kbd>Alt</kbd>+<kbd>F4</kbd>, to
 
 ## Verify the download
 
-`runlet.exe` is signed by **Rahul (mrahulgfx)** and timestamped by DigiCert. The certificate is self-signed, so Windows on other PCs shows "Unknown publisher". The signature still proves the file has not been changed since it was signed.
+`Runlet-Setup-0.1.0.exe` and `runlet.exe` are signed by **Rahul (mrahulgfx)** and timestamped by DigiCert. The certificate is self-signed, so Windows on other PCs shows "Unknown publisher". The signature still proves the file has not been changed since it was signed.
 
-Right-click `runlet.exe`, choose **Properties**, then the **Digital Signatures** tab, or run:
+Right-click the file, choose **Properties**, then the **Digital Signatures** tab, or run:
 
 ```powershell
-Get-AuthenticodeSignature .\runlet.exe | Format-List Status, SignerCertificate
+Get-AuthenticodeSignature .\Runlet-Setup-0.1.0.exe | Format-List Status, SignerCertificate
 ```
 
 The signer thumbprint should be:
@@ -79,7 +81,7 @@ The signer thumbprint should be:
 3BB8FF7AC98470D29F2A80A5C3E727C1A8300477
 ```
 
-That is the certificate published in this repository at [`signing/mrahulgfx-codesign.cer`](signing/mrahulgfx-codesign.cer). Each release also lists the SHA-256 hash of its zip.
+That is the certificate published in this repository at [`signing/mrahulgfx-codesign.cer`](signing/mrahulgfx-codesign.cer). Each release also lists the SHA-256 hash of every file.
 
 ## Build from source
 
@@ -91,7 +93,15 @@ cargo test
 cargo clippy --all-targets
 ```
 
-Then run `target\release\runlet.exe` for a portable session, or `Install.cmd` to install the build you just made. `sign.ps1` signs the release build with the maintainer's certificate.
+Then run `target\release\runlet.exe` for a portable session, or `Install.cmd` to install the build you just made.
+
+To build the installer, which embeds the release build of `runlet.exe`:
+
+```powershell
+cargo build --release --manifest-path installer\Cargo.toml
+```
+
+It is written to `installer\target\release\Runlet-Setup.exe`. `sign.ps1` signs `runlet.exe`, or any file passed with `-File`, with the maintainer's certificate. Sign `runlet.exe` before building the installer, so the installer carries the signed copy.
 
 <details>
 <summary><strong>How it works</strong></summary>
@@ -110,6 +120,7 @@ Then run `target\release\runlet.exe` for a portable session, or `Install.cmd` to
 | [`src/view.rs`](src/view.rs) | Drawing, rounded corners and shadow |
 | [`src/icons.rs`](src/icons.rs) | Loading each result's Windows icon |
 | [`build.rs`](build.rs) | Embeds the manifest, app icon and version details |
+| [`installer/`](installer/src/main.rs) | `Runlet-Setup.exe`: installs, registers in Settings > Apps, and uninstalls |
 
 </details>
 
